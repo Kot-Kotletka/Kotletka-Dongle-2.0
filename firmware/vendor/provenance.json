@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "sdk_version": "15.2.0",
+  "sdk_archive_sha256": "b3a30af10c8944156bca745ff30782802dfe3d339856d0ff03c5f19e80306291",
+  "note": "Copyright and licences retained in each file. These changes reconstruct the stock Valve variant, not Unified.",
+  "files": [
+    {
+      "source": "components/softdevice/common/nrf_sdh.c",
+      "destination": "firmware/vendor/softdevice/nrf_sdh.c",
+      "upstream_sha256": "69add8115397edaf81b81e50e3f0fa9701cbd1087ade33dc0d7f362707852a1b",
+      "local_sha256": "d980c228098f5a45f951aabbabcfd89460cdf1c76b9e4935e45c0010cf9abc91",
+      "changes": "Hunks of Nordic's pc-ble-driver v4.0.0 connectivity patch, merged by Valve by hand into its SDK15.2 tree (pending SoftDevice event interrupt cleared after enable, API-version guard). Valve: sd_nvic critical regions directly across the SoftDevice state transition. Marked blank blocks stand for Valve text that is not known; they keep the stock __LINE__ numbers of the checks."
+    },
+    {
+      "source": "components/libraries/usbd/class/hid/app_usbd_hid.h",
+      "destination": "firmware/vendor/usb/app_usbd_hid.h",
+      "upstream_sha256": "3c974ea36b8be8e85e16f668fc25e674f36a767a6c907a30fff7300ec061f641",
+      "local_sha256": "2ebba5e01ac10df307ffc139ebb75a526c81a15bd5efae602bdb74ee14703fd6",
+      "changes": "Valve callback returns ret_code_t instead of void. The stock check of app_usbd_hid_rep_buff_out_get stands on line 513, five lines lower than in the SDK text; a marked block of four lines stands for Valve text that is not known."
+    },
+    {
+      "source": "components/libraries/usbd/class/hid/app_usbd_hid.c",
+      "destination": "firmware/vendor/usb/app_usbd_hid.c",
+      "upstream_sha256": "8155ac862027e96ffc70c068e72ae3db47dd21dfd1ea86f8a5eb28cafed816cc",
+      "local_sha256": "8f9ad4017b81840d0e0ef53b2743b991590afe6e8271d34d75e73322049d417e",
+      "changes": "Valve FEATURE GET/SET dispatch, rejection of empty FEATURE SET, no HID remote-wakeup registration on append; unsigned idle arithmetic literals for GCC 15. Valve's file is 123 lines longer than the SDK text and its own text is not known: marked blocks keep the stock __LINE__ numbers of all six checks (7 lines above line 179, 44 between lines 179 and 434, 22 between lines 436 and 569, 49 between lines 569 and 740)."
+    },
+    {
+      "source": "components/libraries/usbd/class/hid/generic/app_usbd_hid_generic.c",
+      "destination": "firmware/vendor/usb/app_usbd_hid_generic.c",
+      "upstream_sha256": "64e62f818752753cde3feb36364cd61f6958992dfa92346f9c47b4125bdc3ede",
+      "local_sha256": "c727242b23ccde0014eae5b78b0fff8d2cd9fd0b80c62d95c530f0a213df8dae",
+      "changes": "Route GET through reconstructed Valve handler, propagate SET completion status, keep return variable outside SoftDevice critical-region scope. Valve's file is 14 lines longer than the SDK text above line 79 and 52 lines longer from line 459 on; its own text is not known, marked blocks keep the stock __LINE__ numbers of all 11 checks (13 lines above line 79, 52 at the GET_REPORT handler)."
+    },
+    {
+      "source": "components/libraries/usbd/app_usbd_core.c",
+      "destination": "firmware/vendor/usb/app_usbd_core.c",
+      "upstream_sha256": "a2ac974fe17b9d67d37123b63b0c80f8a343f0ff402e1f5f7b96b9cf78103744",
+      "local_sha256": "e166f328cf899b5735f465078b185f162eb62401436f57ed0cd7723e626703f4",
+      "changes": "Writable device descriptor with the recovered symbol name for VID/PID setters. All 13 stock checks stand five lines lower than in the SDK text (the one on stock line 1084 shares its call with line 1104); the descriptor comment is one of the five lines, a marked block of four stands for Valve text that is not known."
+    },
+    {
+      "source": "components/libraries/crypto/nrf_crypto_init.c",
+      "destination": "firmware/vendor/crypto/nrf_crypto_init.c",
+      "upstream_sha256": "db95485da09627ed0394267494949825685cecc81f4493d4b1916fa334dd2ebf",
+      "local_sha256": "736a3d6a5ba001f1baaa14b40265a7308708351aa3d46dee8073355f67afc887",
+      "changes": "Correct incomplete-array declarations for linker anchors; stock automatic-backend table remains empty."
+    },
+    {
+      "source": "components/libraries/log/src/nrf_log_backend_flash.c",
+      "destination": "firmware/vendor/log/nrf_log_backend_flash.c",
+      "upstream_sha256": "edc32f0f825285d1799acd98d62e2a2c10cdbab23fd1daf7b8d812fa2238df26",
+      "local_sha256": "65a56f28f49111430b46fcd5cdc2cfd5d72fe2f19d94371e17bac43e1a98e77f",
+      "changes": "Stock flash logger state values: inactive 0, active 1, panic 2. The two stock checks stand on lines 325 and 687, 8 and 18 lines lower than in the SDK text; marked blocks (8 lines at the state type, 10 before the backend tables) stand for Valve text that is not known."
+    },
+    {
+      "source": "components/libraries/log/src/nrf_log_str_formatter.c",
+      "destination": "firmware/vendor/log/nrf_log_str_formatter.c",
+      "upstream_sha256": "41e40731e94c3729b6e288d31e48c2091756bc8a08cc92d88c6c1fe9bfcb5c4f",
+      "local_sha256": "618330edc9d99a82ffc311eca1e88c32d84d9c2552bfb57fb79131ec164c34b2",
+      "changes": "Stock severity labels e/w/i/d and %.1s> prefix."
+    },
+    {
+      "source": "components/libraries/cli/nrf_cli.c",
+      "destination": "firmware/vendor/cli/nrf_cli.c",
+      "upstream_sha256": "c1cbf9545c3ce6f6e7fd89606c8b687af80577ee11520cd96f4651a14d2dc3a3",
+      "local_sha256": "791f2b7fda8e956ee379e54a71c8e38988aec7d7f8872b449a151a0f747e6064",
+      "changes": "Valve: terminal width 200; a bare line feed where the SDK sends ESC E (stock has no check in that function); nothing printed when the console starts; the question mark calls the completion in place of TAB, with echo on or off; the completion prints one option per line. Stock ignores Ctrl+A/C/E/L/U/W: the meta keys are off in sdk_config.h. Marked blocks stand for Valve text that is not known and keep the stock __LINE__ numbers of all 35 checks: 4 lines above line 236, 4 in the next-line function, 28 between lines 1615 and 2443 (the SDK's option printer is 18 lines longer than the equivalent of the stock one), 2 in nrf_cli_start."
+    },
+    {
+      "source": "components/serialization/common/ser_config.h",
+      "destination": "firmware/vendor/serialization/ser_config.h",
+      "upstream_sha256": "1f9d0443817a6c1096521b92e480188b0f6c88a7fec7f4ec3ddd3ec91dbedb55",
+      "local_sha256": "d14b9dd1712232c48542c6d05a45f99825f6a5319075611c654761d19de0fb12",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: 768-byte packets, UART parity excluded, HCI_LINK_CONTROL."
+    },
+    {
+      "source": "components/serialization/common/transport/ser_hal_transport.c",
+      "destination": "firmware/vendor/serialization/ser_hal_transport.c",
+      "upstream_sha256": "4bc6ad1f2307281510c65f022d9e5b9e6d76f6a48e6d3b2e8e69a3abace30b9f",
+      "local_sha256": "db7255127ea275034aeac7af6e9a25b08e6944ec6bf9334c3537208a3e489026",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: ser_hal_transport_reset; the scheduler is resumed on a hardware error."
+    },
+    {
+      "source": "components/serialization/connectivity/ser_conn_pkt_decoder.c",
+      "destination": "firmware/vendor/serialization/ser_conn_pkt_decoder.c",
+      "upstream_sha256": "c70585023ebd76b9c0244cb9a9f8e4f343a7283e6b04bafb931f0f68eebcebdb",
+      "local_sha256": "bcbb89cb28b19749a383382e398e736bdabaf4c0b7035b41a66dfcc024da9226",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: generic command dispatch."
+    },
+    {
+      "source": "components/serialization/common/transport/ser_phy/ser_phy_hci.c",
+      "destination": "firmware/vendor/serialization/ser_phy_hci.c",
+      "upstream_sha256": "8a8514d5a324b58f67b7add13c8b087cf17140c8feb90bb0530e9b4db7e8135e",
+      "local_sha256": "faea2524be727d1ed628401054fe3cfd51bb038f69ba6f84b6e1751e24a25a9d",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: link-control m_cfg_sent, soft reset on a reset packet (SER_PHY_HCI_USB_CDC), ser_phy_hci_reset, timer stop."
+    },
+    {
+      "source": "components/serialization/common/transport/ser_phy/ser_phy_hci_slip_cdc.c",
+      "destination": "firmware/vendor/serialization/ser_phy_hci_slip_cdc.c",
+      "upstream_sha256": "7e207db177720881f313977fe7a61f8201214ac0a445fd99f023ca95284a6766",
+      "local_sha256": "09febe6c3c50987e9f87fc8b62c0d522f0a1163c77b710a726cf0937447951cb",
+      "changes": "Hunks of Nordic's pc-ble-driver v4.0.0 connectivity patch, merged by Valve by hand into its SDK15.2 tree (SLIP escape fix, pending transfer completed on port close, ser_phy_hci_slip_reset, interfaces 1 and 2). Valve: data endpoints 3, serialization_is_running()/serialization_schedule_stop() in the port events with their log lines. Local: GCC fall-through attribute; ser_phy_config include dropped (it needs a board header). Marked blank blocks stand for Valve text that is not known; they keep the stock __LINE__ numbers of the checks."
+    },
+    {
+      "source": "components/ble/ble_dtm/ble_dtm.c",
+      "destination": "firmware/vendor/dtm/ble_dtm.c",
+      "upstream_sha256": "d8151b4373ef2fb09b16e75887f05f4e0ad062d1ac7845f1f2fe88f2955c5402",
+      "local_sha256": "d91585fc269d25d20f136963ec6700322e4d36d4d5b66019be2d0a210f677144",
+      "changes": "Stock proprietary 1/2 Mbps test modes and finite-transmit packet-count vendor command."
+    },
+    {
+      "source": "components/ble/ble_dtm/ble_dtm_hw_nrf52.c",
+      "destination": "firmware/vendor/dtm/ble_dtm_hw_nrf52.c",
+      "upstream_sha256": "071ba7c501e76a1dfa3d5d5322922e796ec2897010c0fcbe7afc486fa4bb7d91",
+      "local_sha256": "407150284ec4938f80b4f3ecbe02135b9cc5bfece55fce92b4621d6dc6d4f4c1",
+      "changes": "Validate stock Nordic proprietary modes as well as BLE PHYs."
+    },
+    {
+      "source": "components/ble/ble_dtm/ble_dtm.h",
+      "destination": "firmware/vendor/dtm/ble_dtm.h",
+      "upstream_sha256": "10184a666cd0341ca9904418602acce32f93842291c42a9cbdb90b755062e202",
+      "local_sha256": "9b857e198d26973fa4f0d7ca0928475611db445edbcb7c3b2a84f7218f6f9728",
+      "changes": "Stock anomaly-172 workaround uses TIMER4, not TIMER1 (reserved for HMD sample counter)."
+    },
+    {
+      "source": "components/serialization/connectivity/codecs/ble/serializers/ble_gap_conn.c",
+      "destination": "firmware/vendor/serialization/ble_gap_conn.c",
+      "upstream_sha256": "07ac3c89021fd302a14597b5677e1dc4fe2207211137474a3e3b3dd1b1a436b3",
+      "local_sha256": "7de6a97359a5d6c4e55e4575ea3c321fc215dca3b5a39d036b64395709fe1d80",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: the scan-start and adv-set-configure response encoders take the buffers."
+    },
+    {
+      "source": "components/serialization/connectivity/codecs/ble/serializers/ble_gap_conn.h",
+      "destination": "firmware/vendor/serialization/ble_gap_conn.h",
+      "upstream_sha256": "ad18c4ef63815db8e9a803a34ab78a49c272fdf2acc12e000a8c8e59a23c4c91",
+      "local_sha256": "29226ff850a7f5f41da19a90264bc41b43ccc6b68b9d67992531920ff481cabb",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: prototypes of the two response encoders."
+    },
+    {
+      "source": "components/serialization/connectivity/codecs/ble/serializers/ble_gap_evt_conn.c",
+      "destination": "firmware/vendor/serialization/ble_gap_evt_conn.c",
+      "upstream_sha256": "b6ebbd5e32bd87bd49411250a29d115df23b60be19ffc773d2a2ff14ef1ae45e",
+      "local_sha256": "84efe346116240c50decdaab280a35d59b82bad0af9b7d039bc6f7164df7685e",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: the adv-report encoder releases the scan buffer, the timeout event carries the report buffer, the adv-set-terminated encoder leaves the buffers to the struct encoder."
+    },
+    {
+      "source": "components/serialization/common/struct_ser/ble/ble_gap_struct_serialization.c",
+      "destination": "firmware/vendor/serialization/ble_gap_struct_serialization.c",
+      "upstream_sha256": "15215e04ce37abd7b320d3f633f3f0d6837c54f28ed2c8f49c0fa7ea7af0b393",
+      "local_sha256": "ceb52953fce80664f7928a4b62a69c5c4a6f992a7eccc3eac404ad98e645b3fe",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: connected and adv-set-terminated events carry the adv data as ble_gap_adv_data_t (a wire-format difference from the plain SDK)."
+    },
+    {
+      "source": "components/serialization/common/ble_serialization.h",
+      "destination": "firmware/vendor/serialization/ble_serialization.h",
+      "upstream_sha256": "06bf59cea421f7f9050bb9bee7f2fb7c626e89d13e3cd3dddd98005eb619941d",
+      "local_sha256": "185b512d50a29d032037943a8aaa486fbd5bde5b692a3a371c90700051d702b3",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: generic command packet type and its command codes."
+    },
+    {
+      "source": "components/serialization/common/struct_ser/ble/ble_struct_serialization.c",
+      "destination": "firmware/vendor/serialization/ble_struct_serialization.c",
+      "upstream_sha256": "2691551253602ecd9078a1de66e85cee4eee87b315b06111b2a2b26c53ce6724",
+      "local_sha256": "30be26963c31a2b1f09bce4682e28ce897f611a4492f790c9ca8e45ce437e2bb",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: ble_data_t goes out as the pool id and the length."
+    },
+    {
+      "source": "components/serialization/connectivity/codecs/ble/serializers/conn_ble_gap_sec_keys.c",
+      "destination": "firmware/vendor/serialization/conn_ble_gap_sec_keys.c",
+      "upstream_sha256": "ea2b0626eb836a7113948443cf7a760630c773701bae81e09dce64da824e2422",
+      "local_sha256": "872a745d0023b64c66b3fed7f5bbeab72b4fa09c8ff6c349589767c2c7f22729",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: key table init, pool id 0 means no buffer, freeing a buffer returns its id, scan data pointer."
+    },
+    {
+      "source": "components/serialization/connectivity/codecs/ble/serializers/conn_ble_gap_sec_keys.h",
+      "destination": "firmware/vendor/serialization/conn_ble_gap_sec_keys.h",
+      "upstream_sha256": "1d72085f17a62790d19a85ff61f2902892c7a1b1dde5f1b5721ac2776af5d248",
+      "local_sha256": "73afc3c801879c9f85a16a403ea3bb5b0929b6a03deffa693f9a4ebdf37ee180",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: declarations for the above."
+    },
+    {
+      "source": "components/serialization/connectivity/codecs/ble/serializers/conn_ble_user_mem.c",
+      "destination": "firmware/vendor/serialization/conn_ble_user_mem.c",
+      "upstream_sha256": "f54638182ba61175e55d1ba66006a68fe62e0324f2a4e8700f00ea2f6c6b8a44",
+      "local_sha256": "cc2bfe50d6456866b7955e7c60dbeff9301bfc99cecbe9a55c51eefb92feab8b",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: table init."
+    },
+    {
+      "source": "components/serialization/connectivity/codecs/ble/serializers/conn_ble_user_mem.h",
+      "destination": "firmware/vendor/serialization/conn_ble_user_mem.h",
+      "upstream_sha256": "da809295d400c2d1ab1112b3bbb4acf26c9c215376b325984d9a07c0c85ae34e",
+      "local_sha256": "e353005d1e9558518bf740f94f311ba8ccc381a95d3ee90df0ab36f0fa02b5ce",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: table init declaration."
+    },
+    {
+      "source": "components/serialization/connectivity/codecs/ble/middleware/conn_mw_ble_gap.c",
+      "destination": "firmware/vendor/serialization/conn_mw_ble_gap.c",
+      "upstream_sha256": "db066fdc1ed0af87c2c91963376bc1b6626197aebc31f4c6d5da57411ff5f2c1",
+      "local_sha256": "16bace1bd4d7541e94d53e9019bbbe47012bb78343f4541bdfffe6be226fb642",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: scan start/stop and adv set configure keep and release their buffers."
+    },
+    {
+      "source": "components/serialization/connectivity/ser_conn_event_encoder.c",
+      "destination": "firmware/vendor/serialization/ser_conn_event_encoder.c",
+      "upstream_sha256": "46dcf53d76cf0dd070eafc205ba6f7c818599ddce3ca6405f84aa14c777f346c",
+      "local_sha256": "9e6a842d7e067ddc8f9599b3e2d86e1e74ab9beb2f7a6c7f2c0e2c1eb8f61267",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: BLE events are dropped during a soft reset; the scheduler is paused only outside it."
+    },
+    {
+      "source": "components/serialization/connectivity/ser_conn_handlers.c",
+      "destination": "firmware/vendor/serialization/ser_conn_handlers.c",
+      "upstream_sha256": "6708719dc5159b47053ca59301fe7d5447c79e6f9f0a92e724e95889e45e009e",
+      "local_sha256": "5df01d7051c758482ba820bdd468c8e064c962ad6a8cdabc158914f2f09b3589",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: ser_conn_reset; SoftDevice events are suspended when a quarter of the scheduler queue is left."
+    },
+    {
+      "source": "components/serialization/connectivity/ser_conn_handlers.h",
+      "destination": "firmware/vendor/serialization/ser_conn_handlers.h",
+      "upstream_sha256": "43744b71d42ec8e84c7324de21d025cb47d71ce887d4bd55d24b9f799444bdec",
+      "local_sha256": "1c07d3d6363c1e9c6582fea356bf10d11b7a6d4ce7271b21594b98b2194cb508",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: 16-entry scheduler queue, ser_conn_reset."
+    },
+    {
+      "source": "components/serialization/connectivity/ser_conn_reset_cmd_decoder.c",
+      "destination": "firmware/vendor/serialization/ser_conn_reset_cmd_decoder.c",
+      "upstream_sha256": "109f370756ebea789d9d7766819b78ec5870bf6d889376108d0549b175611690",
+      "local_sha256": "2f25237f9d388c9261aac96e6f7fa0383cc9567a7252b41091b8238eb2842ef3",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: soft reset (timer, SoftDevice restart through the scheduler, state observer)."
+    },
+    {
+      "source": "components/serialization/connectivity/ser_conn_reset_cmd_decoder.h",
+      "destination": "firmware/vendor/serialization/ser_conn_reset_cmd_decoder.h",
+      "upstream_sha256": "368e38a0e7b7473dba0733f687520e30b820604e55f04a428218c241a433a4fb",
+      "local_sha256": "d80a68a7b1b5d4d99b2d95a1550bc9664d960ce4d8383f0401c05cd4f61c5278",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: generic command and soft reset declarations."
+    },
+    {
+      "source": "components/serialization/common/transport/ser_hal_transport.h",
+      "destination": "firmware/vendor/serialization/ser_hal_transport.h",
+      "upstream_sha256": "aaad8634c18385fd27d5f363e54568158e1c4c5bebdea647793ddbcab263a346",
+      "local_sha256": "157c8901014b110dfc27221099034580194352d08e2d9af2c6ff7787abf4c041",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: ser_hal_transport_reset."
+    },
+    {
+      "source": "components/serialization/common/transport/ser_phy/ser_phy_hci.h",
+      "destination": "firmware/vendor/serialization/ser_phy_hci.h",
+      "upstream_sha256": "efbc11b6c1596c391f9a036ecd5e7d6ba29555c6351bc9b36680e0f4742a5138",
+      "local_sha256": "951032e6c17a1e924cf602929009bee4c84cbf71e2901628320e6f114a10617d",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: ser_phy_hci_slip_reset."
+    },
+    {
+      "source": "components/softdevice/common/nrf_sdh_ble.c",
+      "destination": "firmware/vendor/softdevice/nrf_sdh_ble.c",
+      "upstream_sha256": "c5ab27f68444864b262467fadd589306e4d2585f1dffb74544ec1931950b1329",
+      "local_sha256": "1eb6aa92b787be86ce2a36b9ce8a592150dd96dcfbed2dbcc99e907d1beb51ba",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: API-version guards only; the code for API 6 is unchanged, the check keeps stock line 353."
+    },
+    {
+      "source": "components/softdevice/common/nrf_sdh_ble.h",
+      "destination": "firmware/vendor/softdevice/nrf_sdh_ble.h",
+      "upstream_sha256": "45a5852ba3f6b3b6ca84794f3dd5f3381f308148a03ec132d55c10369761619d",
+      "local_sha256": "6ac2f1979d9a1c62f9df89839e5f55c23b149eae2bffefd000a1a9e2a9ab6a92",
+      "changes": "Nordic pc-ble-driver v4.0.0 connectivity patch (hex/nRF5_SDK_15.2.0_connectivity.patch), the text of Valve's SDK15.2.pcble tree; stock check lines agree: API-version guards only."
+    },
+    {
+      "source": "components/serialization/connectivity/ser_conn_cmd_decoder.c",
+      "destination": "firmware/vendor/serialization/ser_conn_cmd_decoder.c",
+      "upstream_sha256": "25465088eb81ab60cdc955dc1e9f8e7106d29749a27bee5b702dcf989b9eda5a",
+      "local_sha256": "213004623ca8d6dc4cc0add05c4bdf63ffe3e62c8f361737822702d2d36774ad",
+      "changes": "Valve: this module's log level is below INFO (the stock image has its ERROR messages and none of its INFO ones); the check stands on stock line 103, seven lines lower than in the SDK. The seven lines are a marked reconstruction: Valve's text there is not known."
+    },
+    {
+      "source": "components/libraries/usbd/class/cdc/acm/app_usbd_cdc_acm.c",
+      "destination": "firmware/vendor/usb/app_usbd_cdc_acm.c",
+      "upstream_sha256": "312bcebe2d88e6b51138e4b8a15592e39e0828fa11b0898dfa6b9863d2c0f6a3",
+      "local_sha256": "4606897727177c2d69742766b2069077b3721666d9447526f69af800efc18324",
+      "changes": "Valve: two flags, both set at start and never set again (stock RAM 0x2001B1BC/BD). The first SET_CONTROL_LINE_STATE with RTS raises a port-open event of its own before the usual DTR handling; until the first port close, read and write do not need DTR. The names of the flags are descriptive, Valve's are not known. Marked blocks stand for Valve text that is not known and keep the stock __LINE__ numbers of the checks (12 lines above line 489, 8 between lines 490 and 774, a 5-line comment in app_usbd_cdc_acm_write)."
+    },
+    {
+      "source": "modules/nrfx/drivers/src/nrfx_gpiote.c",
+      "destination": "firmware/vendor/gpiote/nrfx_gpiote.c",
+      "upstream_sha256": "2f8ec40f8828ab046a72596fb361671204d41293e6fffecdbe0ec4ba9ab2f1a7",
+      "local_sha256": "aff0bc90030127315fea8dddfe1eba5c00f805155fd62dbf9022b1f33fde07bd",
+      "changes": "Valve: a copy of nrfx_gpiote_out_init() that also takes the drive and the pull of the pin (stock 0x455EC, checks on lines 830 to 832, past the end of the SDK file). The stock image calls only this one: P1.05 gets an open-drain output with a pull-up, the other pins the plain output. Its name, nrfx_gpiote_out_init_drive_pull, is chosen here; Valve's name and text are not known."
+    },
+    {
+      "source": "components/drivers_nrf/usbd/nrf_drv_usbd.c",
+      "destination": "firmware/vendor/usb/nrf_drv_usbd.c",
+      "upstream_sha256": "5fc727316638d3b02b1f9064353bdcfd486f88f149a072be36f6dae2326adc4b",
+      "local_sha256": "aadfd512431ab0fb048647140a9f288c98d76587eb9b6e30b13db22ff1ee5b60",
+      "changes": "Valve: the EP0 OUT EasyDMA handler (stock 0x44B98) reports the transfer as finished also while the endpoint still has the driver's own consumer, and logs \">>>>>> clearing\" (INFO) before it clears the data stage; that string is the only log text of this driver in the stock image. Marked blocks stand for Valve text that is not known and keep the stock __LINE__ numbers of all 38 checks: 7 lines above line 410, 7 in the EP0 OUT handler, 14 between lines 1482 and 1749 (the rest of the DMA scheduler, the handler table and the interrupt handler there run the same code as the SDK text)."
+    }
+  ],
+  "second_upstream": {
+    "name": "pc-ble-driver v4.0.0, hex/nRF5_SDK_15.2.0_connectivity.patch",
+    "url": "https://github.com/NordicSemiconductor/pc-ble-driver/blob/v4.0.0/hex/nRF5_SDK_15.2.0_connectivity.patch",
+    "note": "Nordic's own patch of SDK 15.2.0 for the connectivity firmware. Its hunks were applied to the pinned SDK files by hand; the patch file is not stored here."
+  }
+}

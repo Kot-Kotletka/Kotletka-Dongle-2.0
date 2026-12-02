@@ -1,0 +1,75 @@
+/* Source-owned stock CLI registry. Metadata verified against 0x4d660..0x4d798. */
+#include "nrf_cli.h"
+void stock_cli_air_dump(const nrf_cli_t *, size_t, char **);
+void stock_cli_db_dump(const nrf_cli_t *, size_t, char **);
+void stock_cli_db_clear(const nrf_cli_t *, size_t, char **);
+void stock_cli_rmode(const nrf_cli_t *, size_t, char **);
+void stock_cli_rprint(const nrf_cli_t *, size_t, char **);
+void stock_cli_rack(const nrf_cli_t *, size_t, char **);
+void stock_cli_rwindow(const nrf_cli_t *, size_t, char **);
+void stock_cli_rsteer(const nrf_cli_t *, size_t, char **);
+void stock_cli_rtarget(const nrf_cli_t *, size_t, char **);
+void stock_cli_mib(const nrf_cli_t *, size_t, char **);
+void stock_cli_wdt_test(const nrf_cli_t *, size_t, char **);
+void stock_cli_cbuf(const nrf_cli_t *, size_t, char **);
+void stock_cli_stack_overflow(const nrf_cli_t *, size_t, char **);
+void stock_cli_fault_ifp(const nrf_cli_t *, size_t, char **);
+void stock_cli_fault_hfui(const nrf_cli_t *, size_t, char **);
+void stock_cli_fault_hfla(const nrf_cli_t *, size_t, char **);
+void stock_cli_dprint(const nrf_cli_t *, size_t, char **);
+void stock_cli_pair(const nrf_cli_t *, size_t, char **);
+void stock_cli_unpairall(const nrf_cli_t *, size_t, char **);
+void stock_cli_air_stop(const nrf_cli_t *, size_t, char **);
+void stock_cli_air_start(const nrf_cli_t *, size_t, char **);
+void stock_cli_fault_assert(const nrf_cli_t *, size_t, char **);
+void stock_cli_reset(const nrf_cli_t *, size_t, char **);
+void stock_cli_crci(const nrf_cli_t *, size_t, char **);
+void stock_cli_temp(const nrf_cli_t *, size_t, char **);
+void stock_cli_getrr(const nrf_cli_t *, size_t, char **);
+void stock_cli_bootloader(const nrf_cli_t *, size_t, char **);
+void stock_cli_invalidate(const nrf_cli_t *, size_t, char **);
+void stock_cli_air_suspend(const nrf_cli_t *, size_t, char **);
+void stock_cli_air_resume(const nrf_cli_t *, size_t, char **);
+void stock_cli_air_exit(const nrf_cli_t *, size_t, char **);
+void stock_cli_sz_start(const nrf_cli_t *, size_t, char **);
+void stock_cli_sz_stop(const nrf_cli_t *, size_t, char **);
+void stock_cli_nrf1(const nrf_cli_t *, size_t, char **);
+void stock_cli_ble1(const nrf_cli_t *, size_t, char **);
+NRF_CLI_CREATE_STATIC_SUBCMD_SET(stock_rmode) {
+    NRF_CLI_CMD(nrf1, NULL, "1 Mbit/s Nordic proprietary radio mode", stock_cli_nrf1),
+    NRF_CLI_CMD(ble1, NULL, "1 Mbit/s Bluetooth Low Energy", stock_cli_ble1),
+    NRF_CLI_SUBCMD_SET_END
+};
+NRF_CLI_CMD_REGISTER(air_dump, NULL, "dump selected air_ variables", stock_cli_air_dump);
+NRF_CLI_CMD_REGISTER(db_dump, NULL, "dump airdb", stock_cli_db_dump);
+NRF_CLI_CMD_REGISTER(db_clear, NULL, "clear airdb", stock_cli_db_clear);
+NRF_CLI_CMD_REGISTER(rmode, &stock_rmode, "Set modulation mode <sub_cmd>", stock_cli_rmode);
+NRF_CLI_CMD_REGISTER(rprint, NULL, "Print radio settings", stock_cli_rprint);
+NRF_CLI_CMD_REGISTER(rack, NULL, "toggle ack timing fix", stock_cli_rack);
+NRF_CLI_CMD_REGISTER(rwindow, NULL, "toggle soft window close fix", stock_cli_rwindow);
+NRF_CLI_CMD_REGISTER(rsteer, NULL, "toggle sending steering bit", stock_cli_rsteer);
+NRF_CLI_CMD_REGISTER(rtarget, NULL, "change steering target", stock_cli_rtarget);
+NRF_CLI_CMD_REGISTER(mib, NULL, "dump select mib variables", stock_cli_mib);
+NRF_CLI_CMD_REGISTER(wdt_test, NULL, "test (trigger) the WDT", stock_cli_wdt_test);
+NRF_CLI_CMD_REGISTER(cbuf, NULL, "toggle cbuf status printing", stock_cli_cbuf);
+NRF_CLI_CMD_REGISTER(stack_overflow, NULL, "Command tests nrf_stack_guard module. Upon command call stack will be overflowed and microcontroller shall log proper reset reason. \n\rTo observe stack_guard execution, stack shall be set to value lower than 20000 bytes.", stock_cli_stack_overflow);
+NRF_CLI_CMD_REGISTER(fault_ifp, NULL, "generate invalid fp hard fault", stock_cli_fault_ifp);
+NRF_CLI_CMD_REGISTER(fault_hfui, NULL, "generate undefined instr hard fault", stock_cli_fault_hfui);
+NRF_CLI_CMD_REGISTER(fault_hfla, NULL, "generate ldm align hard fault", stock_cli_fault_hfla);
+NRF_CLI_CMD_REGISTER(dprint, NULL, "set dprint level", stock_cli_dprint);
+NRF_CLI_CMD_REGISTER(pair, NULL, "trigger pairing", stock_cli_pair);
+NRF_CLI_CMD_REGISTER(unpairall, NULL, "erase pairing database", stock_cli_unpairall);
+NRF_CLI_CMD_REGISTER(air_stop, NULL, "stop air protocol", stock_cli_air_stop);
+NRF_CLI_CMD_REGISTER(air_start, NULL, "start air protocol", stock_cli_air_start);
+NRF_CLI_CMD_REGISTER(fault_assert, NULL, "generate assert", stock_cli_fault_assert);
+NRF_CLI_CMD_REGISTER(reset, NULL, "nvic reset", stock_cli_reset);
+NRF_CLI_CMD_REGISTER(crci, NULL, "set crc ignore", stock_cli_crci);
+NRF_CLI_CMD_REGISTER(temp, NULL, "get die temperature", stock_cli_temp);
+NRF_CLI_CMD_REGISTER(getrr, NULL, "get reset reason", stock_cli_getrr);
+NRF_CLI_CMD_REGISTER(bootloader, NULL, "reboot into bootloader", stock_cli_bootloader);
+NRF_CLI_CMD_REGISTER(invalidate, NULL, "invalidate text checksum", stock_cli_invalidate);
+NRF_CLI_CMD_REGISTER(air_suspend, NULL, "enter usb suspended state", stock_cli_air_suspend);
+NRF_CLI_CMD_REGISTER(air_resume, NULL, "enter usb resumed state", stock_cli_air_resume);
+NRF_CLI_CMD_REGISTER(air_exit, NULL, "exit air_host", stock_cli_air_exit);
+NRF_CLI_CMD_REGISTER(sz_start, NULL, "serialization start", stock_cli_sz_start);
+NRF_CLI_CMD_REGISTER(sz_stop, NULL, "serialization stop", stock_cli_sz_stop);

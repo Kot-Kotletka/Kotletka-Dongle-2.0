@@ -1,0 +1,53 @@
+{
+  "usb": {
+    "profile": "usb",
+    "version": "1.4.27",
+    "A9": [
+      1,
+      4,
+      27,
+      3
+    ],
+    "bytes": 163884,
+    "compiler_sha256": "accf3766d0b53850fcc09ed6b150d44925f9c2f4923f83935692d0e96559d001",
+    "elf_sha256": "1cd997b2746e93d74bc89f30e75e8787cf59758ce23a32d78e9e2e67135ce26a",
+    "images": {
+      "CAT_1.4.27_USB.bin": "0e3ef566f23c6cfd8bdb76a01081b17ca5357bb0b372e2973a78bdbc3f653195",
+      "CAT_1.4.27_USB_DFU.zip": "7f286d5f1a81521442b311409ad2f34855615f3d8362a3c402616528c9a518b8"
+    }
+  },
+  "nano": {
+    "profile": "nano",
+    "version": "1.4.27",
+    "A9": [
+      1,
+      4,
+      27,
+      3
+    ],
+    "bytes": 163884,
+    "compiler_sha256": "accf3766d0b53850fcc09ed6b150d44925f9c2f4923f83935692d0e96559d001",
+    "elf_sha256": "bf9397aaa4a1f5e00791895c418b9f4599e1f420739964d4e8b54c1233fcd075",
+    "images": {
+      "CAT_1.4.27_NANO.bin": "104fe596c5d3a4d1c3e2fb27abf0537a172606fa0f115d9407cebf92275ef0e2",
+      "CAT_1.4.27_NANO.uf2": "090b84ed049a582c3e6de2fd78c16840e0c0e823618fed50331b9c0e6c565771"
+    }
+  },
+  "holyiot": {
+    "profile": "holyiot",
+    "version": "1.4.27",
+    "A9": [
+      1,
+      4,
+      27,
+      3
+    ],
+    "bytes": 163868,
+    "compiler_sha256": "accf3766d0b53850fcc09ed6b150d44925f9c2f4923f83935692d0e96559d001",
+    "elf_sha256": "03c5253531676502d07795e024c07fca89dc4c05db9d76b7097d91b6d3e0e2e1",
+    "images": {
+      "CAT_1.4.27_HOLYIOT21017.bin": "1edf2671154fe235909e947fb531113d21cc9a51737096e7eb66c164f0f22bca",
+      "CAT_1.4.27_HOLYIOT21017_DFU.zip": "ddb2f5d355a425eb38d185e9628334f26d8c73cbf834b61c87f2b75179bc3608"
+    }
+  }
+}

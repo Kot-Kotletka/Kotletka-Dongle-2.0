@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "sdk": {
+    "version": "15.2.0",
+    "url": "https://files.nordicsemi.com/artifactory/nRF5-SDK/external/nRF5_SDK_v15.x.x/nRF5_SDK_15.2.0_9412b96.zip",
+    "archive": "nRF5_SDK_15.2.0_9412b96.zip",
+    "sha256": "b3a30af10c8944156bca745ff30782802dfe3d339856d0ff03c5f19e80306291",
+    "directory": ".tools/sdk/nRF5_SDK_15.2.0_9412b96"
+  },
+  "toolchain": {
+    "version": "15.2.rel1",
+    "url": "https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi.zip",
+    "archive": "arm-gnu-toolchain-15.2.rel1-mingw-w64-x86_64-arm-none-eabi.zip",
+    "sha256": "7936cac895611023ffb22a64b8e426098c7104cb689778c1894572ca840b9ece",
+    "directory": ".tools/arm-gnu-toolchain-15.2.rel1"
+  }
+}

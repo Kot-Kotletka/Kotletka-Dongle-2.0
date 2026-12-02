@@ -1,0 +1,14 @@
+{
+  "base_address": "0x26000",
+  "chip": "NRF52840_XXAA",
+  "comparison": "Behavioural equivalence, not a promise of byte-identical recompilation.",
+  "end_exclusive": "0x50280",
+  "filename": "stock_app.bin",
+  "kind": "VALVE_STOCK_DONGLE_APPLICATION",
+  "original_filename": "temp_app_stamped.bin",
+  "product": "Valve VR Radio",
+  "schema": 1,
+  "scope": "Stock dongle only; not a tracker image or a modified CLEAN_BASE_8DBM image.",
+  "sha256": "81c91b7d9b598760c2057ef9388e52356fb3a7d1c4dfc25bfe4becd200d04329",
+  "size": 172672
+}
