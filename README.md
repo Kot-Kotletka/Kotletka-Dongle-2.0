@@ -56,6 +56,10 @@ Kotletka Dongle 2.0 misses 0.122 % of IMU samples: 13 times fewer than Stock Val
 - **Stock Valve** — nRF52840 dongles with the stock firmware;
 - **Kotletka Dongle 2.0** — nRF52840 dongles with the Kotletka Dongle 2.0 firmware after Optimize.
 
+
+https://github.com/user-attachments/assets/ac85f858-4c9f-4305-91b3-2987bbfaacf0
+
+
 Over the last minute of the recording, Stock Valve missed 5.842 % of IMU samples, with 47 pauses longer than 50 ms, the longest 950 ms. Kotletka Dongle 2.0 missed 0.296 %, 20 times fewer, with 0 pauses longer than 50 ms, the longest 26 ms.
 
 ## Differences
