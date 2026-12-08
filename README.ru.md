@@ -56,6 +56,11 @@ Kotletka Dongle 2.0 пропускает 0.122 % сэмплов IMU, это в 1
 - **Stock Valve**: донглы nRF52840 со стоковой прошивкой;
 - **Kotletka Dongle 2.0**: донглы nRF52840 с прошивкой Kotletka Dongle 2.0 после Optimize.
 
+
+https://github.com/user-attachments/assets/ac85f858-4c9f-4305-91b3-2987bbfaacf0
+
+
+
 За последнюю минуту записи Stock Valve пропустил 5.842 % сэмплов IMU, пауз дольше 50 мс было 47, самая долгая длилась 950 мс. Kotletka Dongle 2.0 пропустил 0.296 %, в 20 раз меньше, пауз дольше 50 мс было 0, самая долгая длилась 26 мс.
 
 ## Отличия
