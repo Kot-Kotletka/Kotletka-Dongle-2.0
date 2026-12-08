@@ -37,7 +37,9 @@ Each tracker and dongle pair uses 7 frequencies (channels) and moves to the next
 
 ## Tests
 
-The same 7 trackers ran for 10 minutes with each of three dongle setups:
+### First test: 7 trackers, 10 minutes
+
+7 trackers ran for 10 minutes with each of three dongle setups:
 
 - **Stock Valve** — nRF52840 dongles with the stock firmware;
 - **Tundra SW** — Tundra SW3 and SW4 dongles;
@@ -46,6 +48,15 @@ The same 7 trackers ran for 10 minutes with each of three dongle setups:
 <img src="assets/readme/tests-en.svg" width="900" alt="Missed IMU samples per minute for 7 trackers over 10 minutes: Stock Valve 1.575 %, Tundra SW 2.082 %, Kotletka Dongle 2.0 0.122 %. IMU pauses longer than 50 ms: 74, 1 and 0.">
 
 Kotletka Dongle 2.0 misses 0.122 % of IMU samples: 13 times fewer than Stock Valve (1.575 %) and 17 times fewer than Tundra SW (2.082 %). The longest IMU pause is 16 ms against 290 and 278 ms.
+
+### Second test: 13 trackers, SteamVR recording
+
+13 trackers ran with each of two dongle setups:
+
+- **Stock Valve** — nRF52840 dongles with the stock firmware;
+- **Kotletka Dongle 2.0** — nRF52840 dongles with the Kotletka Dongle 2.0 firmware after Optimize.
+
+Over the last minute of the recording, Stock Valve missed 5.842 % of IMU samples, with 47 pauses longer than 50 ms, the longest 950 ms. Kotletka Dongle 2.0 missed 0.296 %, 20 times fewer, with 0 pauses longer than 50 ms, the longest 26 ms.
 
 ## Differences
 
@@ -66,8 +77,6 @@ Files are in [Releases](../../releases/latest):
 | `CAT_1.4.27_USB_DFU.zip` | nRF52840 | Nordic USB DFU bootloader and SoftDevice S140 6.1.1 | `nrfutil` over USB |
 | `CAT_1.4.27_HOLYIOT21017_DFU.zip` | nRF52840 HOLYIOT-21017, RFX2401C amplifier | Nordic USB DFU bootloader and SoftDevice S140 6.1.1 | `nrfutil` over USB |
 | `CAT_1.4.27_NANO.uf2` | nRF52840 nice!nano and other UF2 boards | UF2 bootloader (Adafruit) and SoftDevice S140 6.1.1 | copy the file to the board's drive |
-
-How to flash: see [Setup](#1-flash-the-dongles).
 
 ## Setup
 
